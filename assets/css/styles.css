@@ -460,6 +460,8 @@ p{ margin:0 0 1.1em; }
     font-size:8.5px;
     letter-spacing:.14em;
   }
+  /* el tercer dato se acorta para no quedar bajo el boton flotante */
+  .hero-meta div:nth-child(3) span{ display:none; }
 }
 
 .scroll-cue{
