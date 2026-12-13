@@ -449,6 +449,19 @@ p{ margin:0 0 1.1em; }
   color:var(--muted);
 }
 
+@media (max-width:600px){
+  .hero-meta{
+    gap:16px 20px;
+    width:100%;
+    padding-inline:4px;
+  }
+  .hero-meta strong{ font-size:15px; }
+  .hero-meta span{
+    font-size:8.5px;
+    letter-spacing:.14em;
+  }
+}
+
 .scroll-cue{
   position:absolute;
   left:50%; bottom:26px;
