@@ -460,8 +460,10 @@ p{ margin:0 0 1.1em; }
     font-size:8.5px;
     letter-spacing:.14em;
   }
-  /* el tercer dato se acorta para no quedar bajo el boton flotante */
-  .hero-meta div:nth-child(3) span{ display:none; }
+  /* en movil se oculta el tercer dato: quedaria bajo el boton flotante
+     (el Parque La Iguana ya se menciona en el texto y en Ubicacion) */
+  .hero-meta div:nth-child(3){ display:none; }
+  .hero-meta{ gap:16px 40px; }
 }
 
 .scroll-cue{
