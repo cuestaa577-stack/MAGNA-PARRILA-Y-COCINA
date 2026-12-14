@@ -123,6 +123,79 @@
     });
   }
 
+  /* ---------- El video se reproduce solo al entrar en pantalla ---------- */
+  (function () {
+    var video = document.querySelector('#video video');
+    if (!video) return;
+    var boton = document.getElementById('videoSonido');
+    var enPantalla = false;
+    var pausaDelUsuario = false;
+    var silenciando = false;
+
+    function arrancar() {
+      if (!enPantalla || document.hidden || pausaDelUsuario) return;
+      if (!video.paused) return;
+      var p = video.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          /* Los navegadores no dejan arrancar con sonido sin que la persona
+             toque: se arranca en silencio y se le ofrece activarlo. */
+          video.muted = true;
+          var q = video.play();
+          if (q && q.catch) q.catch(function () {});
+          if (boton) boton.hidden = false;
+        });
+      }
+    }
+
+    function parar() {
+      if (video.paused) return;
+      silenciando = true;
+      video.pause();
+    }
+
+    video.addEventListener('pause', function () {
+      if (silenciando) { silenciando = false; return; }
+      if (!video.ended) pausaDelUsuario = true;
+    });
+    video.addEventListener('play', function () { pausaDelUsuario = false; });
+
+    /* Se mide el video contra la pantalla en cada scroll: es lo mismo que haria
+       un IntersectionObserver pero se comporta igual en todos los telefonos. */
+    var ultimo = 0;
+    function revisar() {
+      var r = video.getBoundingClientRect();
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      if (!r.height) return;
+      var visible = Math.min(r.bottom, alto) - Math.max(r.top, 0);
+      enPantalla = (visible / r.height) >= 0.55;
+      if (enPantalla) arrancar(); else parar();
+    }
+    function alMover() {
+      var ahora = Date.now();
+      if (ahora - ultimo < 120) return;
+      ultimo = ahora;
+      revisar();
+    }
+    window.addEventListener('scroll', alMover, { passive: true });
+    window.addEventListener('resize', alMover);
+    revisar();
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) parar(); else arrancar();
+    });
+
+    if (boton) {
+      boton.addEventListener('click', function () {
+        video.muted = false;
+        video.volume = 1;
+        boton.hidden = true;
+        var r = video.play();
+        if (r && r.catch) r.catch(function () {});
+      });
+    }
+  })();
+
   /* ---------- Scroll suave con compensación del header ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
