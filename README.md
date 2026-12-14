@@ -26,6 +26,7 @@ Se puede abrir directamente o publicar en cualquier hosting estático.
 |---|---|---|
 | Portada | `#inicio` | Logotipo oficial, titular, botones de menú y cómo llegar |
 | La parrilla | `#parrilla` | Relato de la casa + cortes destacados |
+| Video | `#video` | Video del plato de la casa |
 | Especialidades | — | Las tres preparaciones más pedidas |
 | Menú | `#menu` | Carta completa en 4 pestañas |
 | Galería | `#galeria` | Fotos del lugar, la parrilla y los platos (con lightbox) |
@@ -40,7 +41,7 @@ El menú está organizado en cuatro pestañas accesibles (patrón ARIA `tablist`
 3. **Mariscos** — solomito mar y tierra, langostinos, camarones
 4. **Bebidas** — jugos naturales, limonadas, sodas saborizadas, gaseosas y cervezas
 
-Los precios se expresan en miles de pesos colombianos (`k` = $1.000 COP).
+Los precios se expresan en pesos colombianos (COP), por ejemplo `$24.000`.
 Sin JavaScript se muestran las cuatro categorías apiladas, así que ningún contenido queda oculto.
 
 ## Datos del negocio

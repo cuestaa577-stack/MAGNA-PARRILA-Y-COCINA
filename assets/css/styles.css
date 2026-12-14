@@ -1310,3 +1310,39 @@ html.js .reveal.in{ opacity:1; transform:none; }
   section{ break-inside:avoid; page-break-inside:avoid; }
   a{ color:#111; }
 }
+
+
+/* ---------- Video ---------- */
+.video-sec{ background:linear-gradient(180deg,#0a0908,#100e0d 55%,#0a0908); }
+.video-grid{
+  display:grid;
+  grid-template-columns:minmax(0,420px) 1fr;
+  gap:clamp(36px,6vw,86px);
+  align-items:center;
+}
+.video-frame{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+  aspect-ratio:9/16;
+  border-radius:4px;
+  overflow:hidden;
+  background:#000;
+  box-shadow:var(--shadow);
+}
+.video-frame video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.video-frame .frame{
+  position:absolute; inset:14px;
+  border:1px solid rgba(245,238,227,.22);
+  pointer-events:none;
+}
+@media(max-width:900px){
+  .video-grid{ grid-template-columns:1fr; }
+  .video-frame{ max-width:340px; }
+}
